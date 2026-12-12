@@ -6,28 +6,22 @@ exports.getRegister = (req, res) => res.render("register", { message: req.flash(
 exports.postRegister = async (req, res) => {
     const { name, email, password } = req.body;
 
-    // Log the extracted data to check if it's coming through
-    console.log("Register Data:", { name, email, password });
-
-    let user = await User.findOne({ email });
-
-    if (user) {
-        req.flash("message", "User already exists!");
-        return res.redirect("/register");
-    }
-else{
-    res.redirect("/")
-}
-    user = new User({ name, email, password });
-
     try {
-        await user.save();
+        const existingUser = await User.findOne({ email });
+
+        if (existingUser) {
+            req.flash("message", "User already exists!");
+            return res.redirect("/register");
+        }
+
+        await new User({ name, email, password }).save();
+
         req.flash("message", "Registered successfully! Please login.");
-        res.redirect("/login");
+        return res.redirect("/login");
     } catch (error) {
-        console.error("Error saving user:", error);
+        console.error("Error registering user:", error);
         req.flash("message", "An error occurred. Please try again.");
-        res.redirect("/register");
+        return res.redirect("/register");
     }
 };
 
@@ -51,4 +45,4 @@ exports.logout = (req, res) => {
         res.redirect("/login");
     });
 };
- // Check the fetched user
+ 
