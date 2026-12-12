@@ -46,3 +46,18 @@ exports.logout = (req, res) => {
     });
 };
  
+exports.getProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.session.user.id).select("-password");
+
+        if (!user) {
+            return req.session.destroy(() => res.redirect("/login"));
+        }
+
+        return res.render("profile", { user, message: req.flash("message") });
+    } catch (error) {
+        console.error("Error loading profile:", error);
+        req.flash("message", "Could not load your profile.");
+        return res.redirect("/");
+    }
+};

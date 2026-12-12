@@ -55,9 +55,7 @@ app.get("/services", (req, res) => {
   app.get("/login", (req, res) => {
     res.render("login", { title: "login" });
   });
-  app.get("/profile", (req, res) => {
-    res.render("profile", { title: "profile" });
-  });
+  
  
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => {

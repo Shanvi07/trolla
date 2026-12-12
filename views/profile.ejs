@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Trolla</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+
+    <nav class="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
+        <a href="/" class="text-xl font-bold text-orange-600">Trolla</a>
+        <div class="flex gap-6 text-sm">
+            <a href="/" class="hover:text-orange-600">Home</a>
+            <a href="/services" class="hover:text-orange-600">Services</a>
+            <a href="/contact" class="hover:text-orange-600">Contact</a>
+            <a href="/logout" class="text-orange-600 font-semibold">Logout</a>
+        </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto mt-12 px-6">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-orange-500 text-white flex items-center justify-center text-2xl font-bold">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-semibold"><%= user.name %></h1>
+                    <p class="text-gray-500 text-sm"><%= user.email %></p>
+                </div>
+            </div>
+
+            <hr class="my-6">
+
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Account</h2>
+            <dl class="space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <dt class="text-gray-500">Name</dt>
+                    <dd class="font-medium"><%= user.name %></dd>
+                </div>
+                <div class="flex justify-between">
+                    <dt class="text-gray-500">Email</dt>
+                    <dd class="font-medium"><%= user.email %></dd>
+                </div>
+            </dl>
+        </div>
+    </main>
+
+</body>
+</html>
