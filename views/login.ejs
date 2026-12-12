@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Your Company</title>
+    <title>Login | Trolla</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
 </head>
@@ -62,12 +62,12 @@
         <form action="/login" method="post" class="mt-4">
             <div>
                 <label class="block text-sm font-medium">Email</label>
-                <input type="email" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-orange-400">
+               <input type="email" name="email" required class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-orange-400">
             </div>
 
             <div class="mt-4">
                 <label class="block text-sm font-medium">Password</label>
-                <input type="password" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-orange-400">
+                <input type="password" name="password" required class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-orange-400">
             </div>
 
             <button class="w-full mt-6 bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition">
