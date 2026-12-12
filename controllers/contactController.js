@@ -1,35 +1,48 @@
 const nodemailer = require("nodemailer");
+const Contact = require("../models/contact");
 
 exports.getContact = (req, res) => {
     res.render("contact", { message: req.flash("message") });
 };
 
 exports.postContact = async (req, res) => {
-    const { name, email, message } = req.body;
-
-    // Configure nodemailer transporter
-    const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-            user: process.env.EMAIL_USER,  // Your email
-            pass: process.env.EMAIL_PASS   // Your app password
-        }
-    });
-
-    const mailOptions = {
-        from: email,
-        to: process.env.EMAIL_USER,
-        subject: `Contact Form Submission from ${name}`,
-        text: message
-    };
+    const { name, phone, email_from, company, subject, description } = req.body;
 
     try {
-        await transporter.sendMail(mailOptions);
+        const submission = await Contact.create({
+            name,
+            phone,
+            email: email_from,
+            company,
+            subject,
+            message: description
+        });
+
         req.flash("message", "Message sent successfully!");
+
+        try {
+            const transporter = nodemailer.createTransport({
+                service: "gmail",
+                auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+            });
+
+            await transporter.sendMail({
+                from: process.env.EMAIL_USER,
+                replyTo: email_from,
+                to: process.env.EMAIL_USER,
+                subject: `Trolla contact form: ${subject}`,
+                text: `From: ${name} <${email_from}>\nPhone: ${phone || "-"}\nCompany: ${company || "-"}\n\n${description}`
+            });
+
+            submission.emailSent = true;
+            await submission.save();
+        } catch (mailError) {
+            console.error("Contact saved but email failed:", mailError.message);
+        }
     } catch (error) {
-        req.flash("message", "Error sending message.");
-        console.error(error);
+        console.error("Error saving contact submission:", error);
+        req.flash("message", "Something went wrong. Please try again.");
     }
 
-    res.redirect("/contact");
+    return res.redirect("/contact");
 };
